@@ -1,0 +1,28 @@
+{
+  "title": "Cell city",
+  "words": "Living town",
+  "what": ["One of your skin cells, running as a walled town you can walk into.", "Seven hands-on lessons take you from what a cell is to why it keeps a 24 hour clock. Then you run the town yourself, or work out what broke."],
+  "pictures": [
+    { "src": "shots/town.jpg", "say": "The whole town" },
+    { "src": "shots/power.jpg", "say": "Makers go dark first" },
+    { "src": "shots/sugar.jpg", "say": "Power stations, roof off" },
+    { "src": "shots/print.jpg", "say": "Cooking from a recipe" },
+    { "src": "shots/split.jpg", "say": "Ready to split" },
+    { "src": "shots/microscope.jpg", "say": "As a microscope sees it" }
+  ],
+  "use": ["Pull the red switch.", "Press Next, or pick any glass slide at the bottom.", "Tap a building to learn its real name.", "Press Watch to see it all play by itself."],
+  "built": ["The town is made entirely by code, with no 3D files.", "Every organelle is generated from a few rules, coloured like stained tissue, and outlined in ink by a custom renderer.", "Under it runs an engine made of published equations: who loses power first, how salt floods in, how the clock keeps time, and how heat crumples proteins."],
+  "stack": [
+    { "name": "three.js and WebGL", "why": "draws the town" },
+    { "name": "Custom shaders", "why": "flat stain colours, one shadow, ink lines and the microscope view" },
+    { "name": "Plain JavaScript", "why": "the simulation and lessons, with no build step" }
+  ],
+  "research": [
+    { "text": "When energy drops, cells stop making proteins first and protect their pumps longer. That became the opening switch.", "source": "Buttgereit and Brand, A hierarchy of ATP-consuming processes in mammalian cells, 1995", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1136240/" },
+    { "text": "Seven equations are enough to keep a 23.8 hour day. The town clock runs on them.", "source": "Becker-Weimann and others, Modeling feedback loops of the mammalian circadian oscillator, 2004", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1304775" },
+    { "text": "How heat crumples proteins and calls in helpers, fitted to human cells.", "source": "Sivery, Courtade and Thommen, A minimal titration modelization of the mammalian dynamical heat shock response, 2016", "url": "https://arxiv.org/abs/1510.00135" },
+    { "text": "Why a cell without pumps swells.", "source": "Kay and Blaustein, Evolution of our understanding of cell volume regulation by the pump-leak mechanism, 2019", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6445581" }
+  ],
+  "limits": ["It is a map, not a full simulation of every molecule.", "Machines are drawn too big and far too few, and the numbers come from several kinds of cell.", "It has been tested in Chrome at desktop and phone sizes, not yet on a real phone or in Safari."],
+  "know": ["Your cells have a power-cut plan: makers first, pumps last.", "Nearly every cell keeps all 46 books and lends out only copies.", "With air, one sugar gives 15 times more energy."]
+}
