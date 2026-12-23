@@ -23,3 +23,7 @@ Any static server will do: `npx http-server .` There is no build step and no AI 
 - `npm test` checks the engine against published numbers
 
 three.js (MIT) and Darker Grotesque (OFL) are included with their licences.
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.
