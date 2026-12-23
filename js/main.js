@@ -120,7 +120,7 @@ const sugarAct = {
   id: 'sugar', label: 'Feed it sugar', air: true, n: 0,
   enter() {
     const s = view.star.p; fly(s.clone().add(V(0.6, 0.3, 1.6)), wide() ? 4.4 : 4.8, 0.72, 0.15); this.n = 0; this.air = true; this.full = this.quick = 0; this.busy = 0;
-    say('Feed it.', 'Drop in one sugar.'); this.bar = el('div', { className: 'count' }, ...Array.from({ length: 64 }, () => el('i')));
+    say('Feed it.', 'Drop in one sugar.'); this.bar = el('div', { className: 'count' }, ...Array.from({ length: 60 }, () => el('i')));
     this.airB = btn('Air on', () => { this.air = !this.air; this.airB.textContent = this.air ? 'Air on' : 'Air off'; this.airB.setAttribute('aria-pressed', !this.air); }); this.airB.hidden = true;
     panel.append(btn('Sugar', () => this.feed(), 'big'), this.airB, this.bar);
   },
@@ -298,11 +298,11 @@ $('#power').oninput = e => { if (act !== powerAct) open('power'); lever.s.to = e
 function card(id) { const c = $('#card'); if (!id) { c.hidden = true; view.pick(null); return; } view.pick(id); c.hidden = true; void c.offsetWidth; c.hidden = false; const [a, b, t] = PLACES[id]; c.replaceChildren(el('b', { textContent: realNames ? b : a }), el('i', { textContent: realNames ? a : b }), el('p', { textContent: t })); }
 
 /* ---------- Hands ---------- */
-const ray = new T.Raycaster(), ptr = new Map(); let down = null, pinch = 0;
+const ray = new T.Raycaster(), ptr = new Map(); let down = null, pinch = 0, hover = 0;
 function hitAt(x, y) { ray.setFromCamera({ x: x / W * 2 - 1, y: 1 - y / H * 2 }, camera); const list = set ? set.root.children : [...(lever.root.visible && act === powerAct ? lever.hit : []), ...view.pickables]; return ray.intersectObjects(list, !!set).find(h => !set || h.object.userData.letter || h.object.userData.bead !== undefined || h.object.userData.x !== undefined)?.object; }
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); const o = hitAt(e.clientX, e.clientY); down = { x: e.clientX, y: e.clientY, o, moved: 0, lever: o?.userData.lever, v: lever.s.to }; if (down.lever || !o) canvas.classList.add('hold'); if (playing) stopDemo(); });
 canvas.addEventListener('pointermove', e => {
-  if (!ptr.has(e.pointerId)) { if (e.pointerType === 'mouse') { const o = hitAt(e.clientX, e.clientY); canvas.classList.toggle('tap', !!o); } return; }
+  if (!ptr.has(e.pointerId)) { if (e.pointerType === 'mouse' && e.timeStamp - hover > 90) { hover = e.timeStamp; const o = hitAt(e.clientX, e.clientY); canvas.classList.toggle('tap', !!o); } return; }
   const [x, y] = ptr.get(e.pointerId), dx = e.clientX - x, dy = e.clientY - y; ptr.set(e.pointerId, [e.clientX, e.clientY]);
   if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / d); pinch = d; down && (down.moved = 99); return; }
   if (!down) return; down.moved += Math.abs(dx) + Math.abs(dy);

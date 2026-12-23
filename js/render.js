@@ -181,7 +181,8 @@ export class Press {
   }
   render(scene, camera) {
     const r = this.r, u = this.post.uniforms;
-    if (!this.scope) {
+    // The shadow is redrawn every other frame; nobody can tell.
+    if (!this.scope && (this.n = (this.n ?? 0) + 1) % 2) {
       const bg = scene.overrideMaterial; scene.overrideMaterial = this.depthOnly;
       r.setRenderTarget(this.s); r.clear(); r.render(scene, this.sun); scene.overrideMaterial = bg;
     }
