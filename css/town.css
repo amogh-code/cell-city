@@ -44,12 +44,12 @@ body.scope { background: #000; color: #fff; } body.scope header { color: #fff; }
 @media (max-width: 760px) {
   header { max-width: 92vw; top: 62px; } h1 { font-size: clamp(44px, 14vw, 66px); } #tools { top: 12px; right: 12px; left: 12px; } #tools button { font-size: 18px; }
   #rack { bottom: 66px; gap: 5px; } #rack button { width: 43px; height: 58px; } #rack svg { width: 28px; height: 28px; }
-  #next { bottom: 142px; right: 14px; } #panel { bottom: 140px; gap: 8px; } #panel .lv input { width: 116px; } .lv { padding: 4px 8px 6px; font-size: 18px; } #card { top: auto; bottom: 146px; transform: none; right: 14px; } .pin { font-size: 17px; } .count { width: 250px; }
+  #next { bottom: 142px; right: 14px; } #panel { bottom: 140px; gap: 8px; } #panel .lv input { width: 116px; } .lv { padding: 4px 8px 6px; font-size: 18px; } #card { top: auto; bottom: 146px; transform: none; right: 14px; } .pin { font-size: 17px; } .count { width: 297px; } #panel canvas + .lv { justify-self: start; margin-left: -14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 /* Words sit on the scene like cut-out stickers. */
 h1, #hint { paint-order: stroke fill; -webkit-text-stroke: .16em var(--halo, #d5e9e4); stroke-linejoin: round; }
-#hint { -webkit-text-stroke-width: .3em; } body.scope { --halo: #000; } body.lilac { --halo: #d9cbf2; } body.rose { --halo: #fac6d1; } body.shell { --halo: #fbdfe4; }
+#hint { -webkit-text-stroke-width: .42em; font-weight: 700; max-width: 21em; line-height: 1.02; } body.scope { --halo: #000; } body.lilac { --halo: #d9cbf2; } body.rose { --halo: #fac6d1; } body.shell { --halo: #fbdfe4; }
 .still * { animation: none !important; transition: none !important; }
 .num { background: var(--white); border: 2.5px solid var(--ink); border-radius: 6px; padding: .12em .5em .24em; font-size: 30px; font-weight: 900; }
 body.scope #panel, body.scope .lv { color: var(--ink); } body.scope button[aria-pressed=true] { background: var(--yellow); color: var(--ink); }
